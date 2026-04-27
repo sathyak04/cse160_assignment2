@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Blocky 3D Animal: Koala</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f0f0f0;
+            text-align: center;
+        }
+
+        canvas {
+            background: #87CEEB;
+            /* Sky blue background */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .controls {
+            margin-top: 10px;
+            display: inline-block;
+            text-align: left;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .control-group {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body onload="main()">
+    <h2>Assignment 2: Koala</h2>
+    <p id="fpsDisplay">FPS: Calculating...</p>
+
+    <canvas id="webgl" width="600" height="600">
+        Please use a browser that supports "canvas"
+    </canvas>
+
+    <div class="controls">
+        <div class="control-group">
+            <button id="animOnBtn">Animation ON</button>
+            <button id="animOffBtn">Animation OFF</button>
+            <span style="font-size: 12px; color: gray;">(Shift-Click canvas to poke!)</span>
+        </div>
+
+        <div class="control-group">
+            <label>Camera Angle X (Mouse/Slider): <input type="range" id="angleXSlide" min="-180" max="180"
+                    value="0"></label><br>
+            <label>Camera Angle Y (Mouse/Slider): <input type="range" id="angleYSlide" min="-180" max="180"
+                    value="0"></label>
+        </div>
+
+        <div class="control-group">
+            <strong>Right Arm (3-Level Joint)</strong><br>
+            <label>Shoulder: <input type="range" id="shoulderSlide" min="-90" max="90" value="0"></label><br>
+            <label>Elbow: <input type="range" id="elbowSlide" min="-90" max="90" value="0"></label><br>
+            <label>Wrist: <input type="range" id="wristSlide" min="-90" max="90" value="0"></label>
+        </div>
+
+        <div class="control-group">
+            <strong>Left Arm</strong><br>
+            <label>Shoulder: <input type="range" id="lShoulderSlide" min="-90" max="90" value="0"></label><br>
+            <label>Elbow: <input type="range" id="lElbowSlide" min="-90" max="90" value="0"></label>
+        </div>
+
+        <div class="control-group">
+            <strong>Legs</strong><br>
+            <label>Right Hip: <input type="range" id="rHipSlide" min="-45" max="45" value="0"></label><br>
+            <label>Left Hip: <input type="range" id="lHipSlide" min="-45" max="45" value="0"></label>
+        </div>
+
+        <div class="control-group">
+            <strong>Head</strong><br>
+            <label>Tilt: <input type="range" id="headSlide" min="-45" max="45" value="0"></label>
+        </div>
+    </div>
+
+    <script src="lib/webgl-utils.js"></script>
+    <script src="lib/webgl-debug.js"></script>
+    <script src="lib/cuon-utils.js"></script>
+    <script src="lib/cuon-matrix.js"></script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
